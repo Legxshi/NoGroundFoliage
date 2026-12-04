@@ -1,12 +1,11 @@
 package com.legxshi.nogroundfoliage.client.mixin;
 
-import com.legxshi.nogroundfoliage.client.NoGroundFoliageClient;
+import com.legxshi.nogroundfoliage.client.Foliage;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.core.registries.BuiltInRegistries;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -22,11 +21,8 @@ public class BlockModelRendererMixin {
             cancellable = true
     )
     private void hideHiddenPlants(CallbackInfoReturnable<RenderShape> cir) {
-        BlockState state = (BlockState) (Object) this;
-        String blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+        if (!Foliage.BLOCKS.contains(((BlockState) (Object) this).getBlock())) return;
 
-        if (NoGroundFoliageClient.KNOWN_PLANTS.contains(blockId)) {
-            cir.setReturnValue(RenderShape.INVISIBLE);
-        }
+        cir.setReturnValue(RenderShape.INVISIBLE);
     }
 }

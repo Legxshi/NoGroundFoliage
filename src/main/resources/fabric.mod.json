@@ -3,36 +3,22 @@
 	"id": "nogroundfoliage",
 	"version": "${version}",
 	"name": "No Ground Foliage",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Removes ground foliage client-side.",
 	"authors": [
 		"Legxshi"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/Legxshi/NoGroundFoliage"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/nogroundfoliage/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"com.legxshi.nogroundfoliage.NoGroundFoliage"
-		],
-		"client": [
-			"com.legxshi.nogroundfoliage.client.NoGroundFoliageClient"
-		]
-	},
+	"environment": "client",
 	"mixins": [
-		"nogroundfoliage.mixins.json",
-		{
-			"config": "nogroundfoliage.client.mixins.json",
-			"environment": "client"
-		}
+		"nogroundfoliage.client.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.2",
-		"java": ">=25",
-		"fabric-api": "*"
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25"
 	}
 }
